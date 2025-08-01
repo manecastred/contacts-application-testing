@@ -67,6 +67,27 @@ frontend-test:
 	@echo "Running frontend tests..."
 	@cd $(FRONTEND_DIR) && make test
 
+# Testing commands
+test-e2e:
+	@echo "Running Cypress E2E tests..."
+	@cd $(FRONTEND_DIR) && npm run cypress:run
+
+test-e2e-open:
+	@echo "Opening Cypress test runner..."
+	@cd $(FRONTEND_DIR) && npm run cypress:open
+
+test-auth:
+	@echo "Running authentication tests..."
+	@cd $(FRONTEND_DIR) && npx cypress run --spec "cypress/e2e/auth/login-crud.cy.js"
+
+test-contacts:
+	@echo "Running contacts tests..."
+	@cd $(FRONTEND_DIR) && npx cypress run --spec "cypress/e2e/contacts/contacts-crud.cy.js"
+
+test-setup:
+	@echo "Running setup verification tests..."
+	@cd $(FRONTEND_DIR) && npx cypress run --spec "cypress/e2e/setup.cy.js"
+
 frontend-clean:
 	@echo "Cleaning frontend..."
 	@cd $(FRONTEND_DIR) && make clean
@@ -93,4 +114,4 @@ stop-all:
 	@cd $(BACKEND_DIR) && make stop
 	@echo "Frontend will stop when you press Ctrl+C"
 
-.PHONY: build start stop install migrate seed key ssh test clean rebuild frontend-install frontend-start frontend-build frontend-test frontend-clean setup start-all dev stop-all 
+.PHONY: build start stop install migrate seed key ssh test clean rebuild frontend-install frontend-start frontend-build frontend-test frontend-clean test-e2e test-e2e-open test-auth test-contacts test-setup setup start-all dev stop-all 
